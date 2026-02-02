@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import BottomNav from "@/components/BottomNav";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -22,7 +23,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${montserrat.variable} font-sans antialiased`}>
-        {children}
+        <main className="pb-16">{children}</main>
+        <BottomNav />
       </body>
     </html>
   );
