@@ -71,7 +71,7 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-inset-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 bg-primary border-t border-white/20 safe-area-inset-bottom">
       <div className="flex justify-around items-center h-16">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
@@ -81,8 +81,8 @@ export default function BottomNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 h-full transition-colors ${
                 isActive
-                  ? "text-primary font-semibold"
-                  : "text-gray-600 hover:text-primary"
+                  ? "text-white font-semibold"
+                  : "text-white/60 hover:text-white"
               }`}
             >
               <div className="mb-1">{item.icon}</div>

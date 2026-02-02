@@ -174,7 +174,7 @@ export default function Timer({ onSessionComplete }: TimerProps) {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6">
-      <h1 className="text-3xl font-bold text-primary mb-8">Meditation Timer</h1>
+      <h1 className="text-3xl font-bold text-white mb-8">Meditation Timer</h1>
 
       {state === "idle" && (
         <>
@@ -183,10 +183,10 @@ export default function Timer({ onSessionComplete }: TimerProps) {
               <button
                 key={minutes}
                 onClick={() => setSelectedDuration(minutes * 60)}
-                className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                className={`px-6 py-3 rounded-lg font-semibold transition-colors border-2 ${
                   selectedDuration === minutes * 60
-                    ? "bg-primary text-white"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? "bg-white text-primary border-white"
+                    : "bg-transparent text-white border-white hover:bg-white/10"
                 }`}
               >
                 {minutes} min
@@ -194,8 +194,8 @@ export default function Timer({ onSessionComplete }: TimerProps) {
             ))}
           </div>
 
-          <div className="mb-8">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="mb-8 w-full max-w-xs">
+            <label className="block text-sm font-medium text-white mb-2">
               Custom duration (minutes)
             </label>
             <input
@@ -210,14 +210,14 @@ export default function Timer({ onSessionComplete }: TimerProps) {
                   setSelectedDuration(minutes * 60);
                 }
               }}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-4 py-2 bg-transparent border-2 border-white text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-white placeholder-white/50"
               placeholder="Enter minutes"
             />
           </div>
 
           <button
             onClick={handleStart}
-            className="px-8 py-4 bg-primary text-white rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-colors"
+            className="px-8 py-4 bg-white text-primary rounded-lg font-semibold text-lg hover:bg-white/90 transition-colors"
           >
             Start Meditation
           </button>
@@ -226,15 +226,15 @@ export default function Timer({ onSessionComplete }: TimerProps) {
 
       {state === "leadIn" && (
         <div className="text-center">
-          <p className="text-xl text-gray-600 mb-4">Starting in</p>
-          <p className="text-6xl font-bold text-primary">{leadInRemaining}</p>
+          <p className="text-xl text-white/80 mb-4">Starting in</p>
+          <p className="text-6xl font-bold text-white">{leadInRemaining}</p>
         </div>
       )}
 
       {(state === "active" || state === "paused") && (
         <div className="text-center">
-          <p className="text-xl text-gray-600 mb-4">Time Remaining</p>
-          <p className="text-6xl font-bold text-primary mb-8">
+          <p className="text-xl text-white/80 mb-4">Time Remaining</p>
+          <p className="text-6xl font-bold text-white mb-8">
             {Math.floor(timeRemaining / 60)}:
             {String(timeRemaining % 60).padStart(2, "0")}
           </p>
@@ -243,7 +243,7 @@ export default function Timer({ onSessionComplete }: TimerProps) {
             {state === "active" && (
               <button
                 onClick={handlePause}
-                className="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300"
+                className="px-6 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white/10 transition-colors"
               >
                 Pause
               </button>
@@ -251,14 +251,14 @@ export default function Timer({ onSessionComplete }: TimerProps) {
             {state === "paused" && (
               <button
                 onClick={handleResume}
-                className="px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-opacity-90"
+                className="px-6 py-3 bg-white text-primary rounded-lg font-semibold hover:bg-white/90 transition-colors"
               >
                 Resume
               </button>
             )}
             <button
               onClick={handleStop}
-              className="px-6 py-3 bg-red-500 text-white rounded-lg font-semibold hover:bg-red-600"
+              className="px-6 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
               Stop
             </button>
