@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Setup
+
+1. Download a free gong sound from freesound.org
+2. Save it as `public/gong.mp3`
+3. Run `npm install` and `npm run dev`
+
 ## Getting Started
 
 First, run the development server:
