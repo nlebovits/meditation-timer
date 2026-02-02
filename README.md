@@ -25,7 +25,7 @@ A simple, focused meditation timer built as a Progressive Web App for personal u
 
 1. Clone and install dependencies:
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Download a gong sound from [freesound.org](https://freesound.org):
@@ -36,13 +36,13 @@ A simple, focused meditation timer built as a Progressive Web App for personal u
 
 3. Run development server:
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 4. Build for production:
    ```bash
-   npm run build
-   npm run start
+   pnpm build
+   pnpm start
    ```
 
 ## PWA Installation
@@ -101,7 +101,7 @@ Source: https://freesound.org/people/[author]/sounds/[id]/
 
 - Netlify: Works with Next.js
 - Railway: Supports Next.js deployments
-- Self-hosted: Use `npm run start` with PM2 or similar
+- Self-hosted: Use `pnpm start` with PM2 or similar
 
 ## HTTPS Requirement
 
